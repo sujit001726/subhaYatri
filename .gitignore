@@ -1,53 +1,11 @@
-# ── Dependencies ──────────────────────────────────────────
 node_modules/
-subhayatri/client/node_modules/
-subhayatri/server/node_modules/
-
-# ── Environment variables ──────────────────────────────────
-.env
-.env.local
-.env.development
-.env.production
-subhayatri/server/.env
-subhayatri/client/.env
-
-# ── Build output ───────────────────────────────────────────
 dist/
-build/
-subhayatri/client/dist/
+.env
+.env.*
+!.env.example
 
-# ── Uploads (user-generated files) ────────────────────────
-subhayatri/server/uploads/*
-!subhayatri/server/uploads/.gitkeep
-
-# ── Logs ──────────────────────────────────────────────────
-logs/
+# Logs and editor files
 *.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# ── OS files ──────────────────────────────────────────────
 .DS_Store
 Thumbs.db
-desktop.ini
-
-# ── Editor / IDE ──────────────────────────────────────────
 .vscode/
-.idea/
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-
-# ── Debug scripts (server root) ───────────────────────────
-subhayatri/server/debug_*.js
-
-# ── Markdown docs (not for repo) ──────────────────────────
-*.md
-!README.md
-
-# ── Misc ──────────────────────────────────────────────────
-.cache/
-.parcel-cache/
-coverage/

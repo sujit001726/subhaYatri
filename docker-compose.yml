@@ -1,0 +1,15 @@
+# Local PostgreSQL for SubhaYatri (port 5434 so it does not clash with other projects)
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: subhayatri-postgres
+    environment:
+      POSTGRES_DB: subhayatri
+      POSTGRES_USER: subhayatri
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-subhayatri_dev}
+    ports:
+      - "5434:5432"
+    volumes:
+      - subhayatri-data:/var/lib/postgresql/data
+volumes:
+  subhayatri-data:

@@ -1,0 +1,19 @@
+Photo credits (all photos from Unsplash, free to use under the Unsplash License: https://unsplash.com/license)
+
+hero.jpg       Rohit Tandon        https://unsplash.com/photos/ama-dablam-peak-in-nepal-mountains-9wg5jCEPBsw
+ebc.jpg        v2osk               https://unsplash.com/photos/snow-capped-mountain-y9oJAEN0iGY
+annapurna.jpg  Daniel Leone        https://unsplash.com/photos/annapurna-mountain-peaks-in-nepal-g30P1zcOzXo
+langtang.jpg   Abhishek Dhital     https://unsplash.com/photos/a-snowy-mountain-range-dW51UwSobT0
+manaslu.jpg    NepTrek             https://unsplash.com/photos/hiker-enjoys-a-scenic-view-of-a-snow-capped-mountain-ySfDe9t_HeE
+mustang.jpg    Chandan Chaurasia   https://unsplash.com/photos/a-rocky-landscape-with-trees-in-the-foreground-and-mountains-in-the-background-Tg1E3435-sM
+gokyo.jpg      Kalle Kortelainen   https://unsplash.com/photos/body-of-water-near-mountain-filled-with-snow-n6Nb593c1xA
+guide.jpg      Laurentiu Morariu   https://unsplash.com/photos/person-carrying-black-backpack-across-white-mountain-SLdf_h9dI18
+muktinath.jpg  Samrat Khadka       https://unsplash.com/photos/low-angle-photo-of-temple-Pm5bAaUkXco
+chitwan.jpg    NepTrek             https://unsplash.com/photos/rhino-and-jeep-on-a-forest-road-J0yySgR8Kok
+pokhara.jpg    Terry Zhong         https://unsplash.com/photos/a-group-of-boats-floating-on-top-of-a-lake-qp8TLTaXMn8
+lumbini.jpg    ashok acharya       https://unsplash.com/photos/white-concrete-building-under-blue-sky-during-daytime-aNU8MnzWhKo
+kathmandu.jpg  Bishan Thapa Magar  https://unsplash.com/photos/ur0UnhcCx_I
+hotel-1.jpg    Harsh Khandelwal    https://unsplash.com/photos/hiker-on-stone-path-by-mountain-lodge-UbNkKz4uIR8
+hotel-2.jpg    Raphael Schaller    https://unsplash.com/photos/cozy-room-with-a-window-view-of-snowy-mountains-s7B6jin6pIM
+hotel-3.jpg    Pavel Gromov        https://unsplash.com/photos/infinity-pool-overlooking-mountains-at-a-modern-luxury-resort-R4zdwYplZJ4
+hotel-4.jpg    Harsh Khandelwal    https://unsplash.com/photos/hiker-climbing-stone-steps-to-guesthouse-zUQ-5JdouJY

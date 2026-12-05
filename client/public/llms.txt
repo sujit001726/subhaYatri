@@ -1,0 +1,32 @@
+# SubhaYatri
+
+> SubhaYatri is a Nepal travel platform for booking treks with licence-verified guides, tour packages from approved travel companies and verified hotels. Prices are in Nepali rupees (NPR). Advances are paid through Khalti and held by the platform until the trip is complete.
+
+Key facts:
+- Treks listed: Everest Base Camp (14 days, 5,364 m), Annapurna Circuit (14 days, 5,416 m), Gokyo Lakes (12 days, 5,357 m), Langtang Valley (8 days, 4,773 m), Manaslu Circuit (15 days, 5,106 m) and Upper Mustang (12 days, 4,200 m).
+- Every trek page lists the day-by-day itinerary with sleeping altitudes, permit fees for foreign, SAARC and Nepali trekkers, the licensed-guide rule, a weather advisor (Open-Meteo data) and offers from verified companies with a Trust Score (0-100).
+- The itinerary generator flags any night that rises more than 500 m in sleeping altitude above 3,000 m.
+- Since 1 April 2023 foreign trekkers in most national parks and conservation areas of Nepal must trek with a licensed guide; restricted areas such as Manaslu and Upper Mustang need a special permit.
+- Best trekking seasons: March to May and October to November.
+- Reviews can only be written by travellers with a completed booking ("Verified booking").
+- Families can follow a trek through a shareable live tracking link with check-ins on a map.
+
+## Main pages
+- [Treks in Nepal](https://subhayatri.com/treks): all routes with filters for region, difficulty, days and budget in NPR.
+- [Everest Base Camp](https://subhayatri.com/treks/ebc)
+- [Annapurna Circuit](https://subhayatri.com/treks/annapurna)
+- [Gokyo Lakes](https://subhayatri.com/treks/gokyo)
+- [Langtang Valley](https://subhayatri.com/treks/langtang)
+- [Manaslu Circuit](https://subhayatri.com/treks/manaslu)
+- [Upper Mustang](https://subhayatri.com/treks/mustang)
+- [Tour Packages](https://subhayatri.com/packages): pilgrimages (for example Muktinath Yatra), cultural and wildlife tours from approved companies.
+- [Hotels](https://subhayatri.com/hotels): verified hotels, resorts and mountain lodges with nightly room prices in NPR.
+- [Plan a Trek](https://subhayatri.com/plan): itinerary generator with permits, altitude warnings and a cost breakdown.
+
+## For partners
+- Travel businesses register once and choose the services they run (Trekking, Tour Packages, Hotel). Each service unlocks after administrator approval.
+- Guides upload their licence; it is read by OCR and approved by an administrator.
+
+## Notes
+- Currency: NPR only, shown with Nepali digit grouping (for example Rs 1,35,000).
+- Payments currently run in Khalti test mode.

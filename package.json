@@ -1,0 +1,12 @@
+{
+  "name": "subhayatri",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SubhaYatri: Nepal treks, tour packages and hotels with verified guides and protected payments",
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "dev": "node scripts/dev.js",
+    "reset-db": "node scripts/setup.js --reset"
+  }
+}

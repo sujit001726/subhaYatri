@@ -1,227 +1,108 @@
-# Subhayatri — Nepal's Premier Travel Platform
+# SubhaYatri
 
-A full-stack travel booking and management platform built for Nepal's tourism industry. Connects verified travel agents with travellers through a modern, AI-powered interface.
+SubhaYatri is a travel platform for Nepal, built as a final-year project. Travellers can plan and book three things:
 
----
+- **Treks** with licence-verified guides
+- **Tour packages** from registered agencies, such as Muktinath Yatra, Chitwan safaris and Lumbini pilgrimages
+- **Hotels and lodges** from Pokhara to Namche Bazaar
 
-## Tech Stack
+Payment is a Khalti advance that the platform holds until the trip is complete. While trekking, travellers have live check-ins, a shareable family link and an SOS button.
 
-| Layer    | Technology                                                        |
-| -------- | ----------------------------------------------------------------- |
-| Frontend | React 18, Vite, Tailwind CSS, Framer Motion, react-helmet-async   |
-| Backend  | Node.js, Express.js                                               |
-| Database | PostgreSQL with Prisma ORM                                        |
-| Auth     | JWT (HTTP-only cookies), Google OAuth 2.0, OTP email verification |
-| AI       | Google Gemini API (AI trip planner)                               |
-| Email    | Nodemailer (Gmail SMTP) + Resend API                              |
-| Deploy   | Vercel (frontend) · Render (backend)                              |
+All prices are in Nepali rupees (NPR).
 
----
+## What is inside
 
-## Project Structure
+| Feature | How it works |
+|---|---|
+| Itinerary generator | Builds a day-by-day plan from the trek database. Includes permits and fees by nationality (foreign, SAARC, Nepali), the licensed-guide rule, and altitude checks: above 3,000 m, sleeping altitude rises at most 500 m per night, with a rest day for every 1,000 m. |
+| Altitude and weather advisor | Gets an Open-Meteo forecast for every night's stop at its real altitude, with a risk level and advice. |
+| Hybrid recommendations | Combines content-based similarity with item-based collaborative filtering. New users get popular treks. |
+| Guide licence check | The guide uploads a licence photo. OCR (tesseract.js) reads the number and expiry date, and an admin approves it. Expired licences are suspended automatically. |
+| Khalti payment held until the trip ends | Khalti ePayment sandbox. The server confirms every payment with Khalti. The money stays "held" until the trip is completed, then an admin releases the payout (10% commission). Every status change is logged. |
+| Trust Score | A score from 0 to 100, built from reviews that are only allowed after a completed booking. |
+| Translated chat | Real-time chat (Socket.io) between travellers, companies and guides. Translation into English, Nepali and Chinese works when a Google Translate key is added. |
+| Live tracking and SOS | GPS check-ins that sync later when there was no signal, a family tracking link with a map, and an SOS alert sent to admins and the company. |
 
-```
-subhayatri/
-├── client/                      # React frontend (Vite)
-│   └── src/
-│       ├── components/          # Shared UI (Navbar, Footer, AuthModal, etc.)
-│       ├── pages/               # Static pages (PlanPage, ContactUs, etc.)
-│       ├── explore/             # Explore listings & agent profiles
-│       ├── dashboard/           # Agent dashboard
-│       ├── dashboard_traveller/ # Traveller dashboard
-│       └── dashboard_super/     # Super admin dashboard
-└── server/                      # Express backend
-    ├── config/                  # DB connection (Prisma client)
-    ├── controllers/             # Route logic (auth, etc.)
-    ├── middleware/              # JWT auth middleware
-    ├── prisma/                  # schema.prisma + prisma.config.ts
-    ├── routes/                  # API route groups
-    └── services/                # OTP service, guide license watcher
-```
+### Accounts and dashboards
+- **Traveller:** trips, payments, saved itineraries, messages, live trek, reviews.
+- **Business (company):** at sign-up, the company chooses which services it runs: **Trekking**, **Tour Packages**, **Hotel** (one or more). An admin approves each service, and that unlocks its module: treks and guides, packages, or properties and rooms. The company dashboard also has bookings, payouts and its Trust Score.
+- **Guide:** licence verification, assigned treks, check-ins.
+- **Admin:** statistics, approval queues, users, payment release, SOS alerts.
 
----
+## Tech stack
+- **Website:** React 18 and Vite, React Router, GSAP and Lenis for animation and smooth scrolling, Leaflet maps.
+- **API:** Node.js 22 and Express 5, Socket.io, tesseract.js and sharp for OCR.
+- **Database:** PostgreSQL 17, running in Docker.
+- **Security:**
+  - Passwords hashed with bcrypt.
+  - Sessions in HttpOnly cookies, plus a CSRF token on every form.
+  - Parameterised SQL only.
+  - Role and ownership checks on every route.
+  - Rate-limited sign-in.
 
-## Key Features
+## Run it on your computer
 
-- Verified travel agent registration with company details and document upload
-- Traveller registration via email + OTP or Google OAuth
-- AI-powered trip planner (Gemini API) with rate limiting
-- Smart preference-based listing recommendations (session + booking history signals)
-- Real-time booking management for agents
-- Trip progress tracker for travellers
-- In-platform messaging between travellers and agents
-- Review and rating system
-- Guide license expiry monitoring (automated background service)
-- Super admin dashboard for platform oversight
-- SEO-optimised pages with per-route meta tags and sitemap
-
----
-
-## Database Models
-
-| Model            | Description                                    |
-| ---------------- | ---------------------------------------------- |
-| `Agent`          | Travel agency accounts                         |
-| `Traveller`      | Traveller accounts (email or Google OAuth)     |
-| `Listing`        | Packages, treks, hotels listed by agents       |
-| `Booking`        | Booking records linking travellers + listings  |
-| `Review`         | Ratings and reviews on listings                |
-| `Guide`          | Licensed guides attached to agents             |
-| `Message`        | In-platform messages                           |
-| `Notification`   | System notifications                           |
-| `ActivityLog`    | Agent activity audit trail                     |
-| `Follower`       | Traveller follows agent                        |
-| `ListingView`    | View tracking for recommendation engine        |
-| `UserPreference` | Cached preference profiles for personalisation |
-
----
-
-## API Routes
-
-| Prefix           | File                   | Description                                      |
-| ---------------- | ---------------------- | ------------------------------------------------ |
-| `/api/auth`      | `routes/auth.js`       | Login, register, OTP, password reset, verify     |
-| `/api/auth`      | `routes/googleAuth.js` | Google OAuth flow                                |
-| `/api/dashboard` | `routes/dashboard.js`  | Agent + traveller dashboard data                 |
-| `/api/public`    | `routes/public.js`     | Public listings, agent profiles, recommendations |
-| `/api/agent`     | `routes/agent.js`      | Agent-specific actions                           |
-| `/api/plan`      | `routes/plan.js`       | AI trip planner (Gemini)                         |
-
----
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js v18+
-- PostgreSQL 14+
-- A Gmail account with App Password enabled
-- Google Cloud project with OAuth 2.0 credentials
-- Google Gemini API key
-
-### 1. Clone the repository
+You need **Node.js 20 or newer** and **Docker Desktop** (running).
 
 ```bash
 git clone https://github.com/sujit001726/subhaYatri.git
 cd subhaYatri
+npm run setup   # installs packages, starts PostgreSQL, creates tables, loads demo data
+npm run dev     # starts the API (port 4000) and the website (port 5173)
 ```
 
-### 2. Setup the backend
+Open **http://localhost:5173**.
+
+`npm run setup` loads the demo data, so the site is never empty: treks with day-by-day plans, packages, hotels with rooms, bookings, payments and reviews.
+
+To wipe the database and load the demo data again:
 
 ```bash
-cd subhayatri/server
-npm install
-cp .env.example .env
-# Fill in your values — see Environment Variables section below
-node index.js
+npm run reset-db
 ```
 
-The server auto-creates the PostgreSQL database if it doesn't exist yet.
+### Demo accounts (local use only)
 
-### 3. Setup the frontend
+| Role | Email | Password |
+|---|---|---|
+| Admin | admin@subhayatri.test | Admin@12345 |
+| Company (all three services) | company@subhayatri.test | Demo@12345 |
+| Guide | guide@subhayatri.test | Demo@12345 |
+| Traveller | traveller@subhayatri.test | Demo@12345 |
 
-```bash
-cd subhayatri/client
-npm install
-npm run dev
-```
+### Test payments
+With no Khalti key in `server/.env`, payments run in **test mode** with a built-in test screen.
 
-Frontend runs on `http://localhost:5174`, backend on `http://localhost:5000`.
+To use the real Khalti sandbox:
+1. Get a test secret key from https://test-admin.khalti.com.
+2. Put it in `KHALTI_SECRET_KEY`.
+3. Pay with test Khalti ID `9800000000`, MPIN `1111` and OTP `987654`.
 
----
+### Optional keys (`server/.env`)
+- `GOOGLE_TRANSLATE_API_KEY`: turns on chat translation.
+- `ANTHROPIC_API_KEY`: writes richer day descriptions for itineraries.
 
-## Environment Variables
+Everything works without these keys.
 
-Copy `subhayatri/server/.env.example` to `subhayatri/server/.env` and fill in all values.
-
-| Variable               | Description                                                                |
-| ---------------------- | -------------------------------------------------------------------------- |
-| `PORT`                 | Server port (default `5000`)                                               |
-| `NODE_ENV`             | `development` or `production`                                              |
-| `DB_NAME`              | PostgreSQL database name                                                   |
-| `DB_USER`              | PostgreSQL user                                                            |
-| `DB_PASS`              | PostgreSQL password                                                        |
-| `DB_HOST`              | PostgreSQL host (e.g. `localhost`)                                         |
-| `DB_PORT`              | PostgreSQL port (default `5432`)                                           |
-| `JWT_SECRET`           | Secret key for signing JWTs                                                |
-| `ADMIN_EMAIL`          | Super admin login email                                                    |
-| `ADMIN_PASS`           | Super admin login password                                                 |
-| `GEMINI_API_KEY`       | Google Gemini API key for AI trip planner                                  |
-| `SMTP_EMAIL`           | Gmail address for sending OTP emails                                       |
-| `SMTP_PASS`            | Gmail App Password (not your account password)                             |
-| `GOOGLE_CLIENT_ID`     | Google OAuth client ID                                                     |
-| `GOOGLE_CLIENT_SECRET` | Google OAuth client secret                                                 |
-| `GOOGLE_CALLBACK_URL`  | OAuth callback URL (e.g. `http://localhost:5000/api/auth/google/callback`) |
-| `CLIENT_URL`           | Frontend URL for OAuth redirect (e.g. `http://localhost:5174`)             |
-
-For the frontend, set `VITE_API_URL` in `subhayatri/client/.env`:
+## Project structure
 
 ```
-VITE_API_URL=http://localhost:5000
+client/                React website
+  src/pages/           public pages (treks, packages, hotels, planner, sign-in, tracking, payment)
+  src/dashboard/       dashboards for every role
+  src/components/      home page sections and shared parts
+  src/lib/             API helper, signed-in user, SEO helper
+server/                Express API
+  src/routes/          catalogue, companies, bookings, payments, reviews, admin, notifications
+  src/features/        itinerary, weather, recommendations, licence OCR, chat, tracking, SOS
+  src/services/        payment state machine, Trust Score, notifications
+  db/migrations/       database schema (SQL)
+  db/seed.js           demo data
+docs/                  build plan, API contract, research notes
+docker-compose.yml     PostgreSQL for local development
 ```
 
-**Never commit your `.env` files.** Both are listed in `.gitignore`.
-
----
-
-## Demo accounts
-
-Run the seed first: `cd subhayatri/server && npm run seed`
-(passwords come from `SEED_PASSWORD`, default `Subhayatri@123`).
-
-| Role       | Email                | Password (seed default) |
-| ---------- | -------------------- | ----------------------- |
-| Traveller  | traveller@demo.com   | Subhayatri@123          |
-| Agency     | agency@demo.com      | Subhayatri@123          |
-| Guide      | guide@demo.com       | Subhayatri@123          |
-| Superadmin | `ADMIN_EMAIL` in .env | `ADMIN_PASS` in .env    |
-
-The seed creates 5 verified agencies, 12 guides (one pending, one suspended/expired),
-15 listings, 30 bookings across all states, verified reviews, complaints, peak
-sightings and Trust Scores.
-
-## Running locally
-
-```bash
-# Backend
-cd subhayatri/server
-cp .env.example .env            # fill DATABASE_URL and keys
-npm install
-npx prisma migrate deploy        # apply migrations (never db push)
-npm run seed                     # demo data (optional)
-npm start                        # http://localhost:5000
-
-# Frontend
-cd subhayatri/client
-echo "VITE_API_URL=http://localhost:5000" > .env
-npm install
-npm run dev                      # http://localhost:5174
-```
-
-## Known limitations
-
-- Licence verification is manual by admins (no public licence API exists in Nepal);
-  OCR (planned) assists but cannot catch expert forgeries.
-- Khalti payments run in test/sandbox mode and need `KHALTI_SECRET_KEY`.
-- Google OAuth, the Gemini AI planner, email OTP (Resend) and Cloudinary uploads
-  each need their own API keys; features degrade gracefully when a key is absent.
-- SOS and trek tracking depend on the traveller having some mobile signal.
-- Some advanced features are in progress — see the project status below.
-
-## Project status (feature build)
-
-| Area | Status |
-| ---- | ------ |
-| Rebrand to Subhayatri, foundations, migrations, shared API client | Done |
-| Guide role: login/activation, dashboard, role-based routing | Done |
-| Design system: Anek fonts, tokens, icons, states, a11y, bottom tab bar | Done |
-| Trust Score + complaints + AI review summary | Done (AI needs Gemini key) |
-| PeakScan: sightings model/API + Scan page | Minimal (no camera ML) |
-| Realistic demo seed + demo accounts | Done |
-| OCR licence verification (tesseract) | Planned |
-| Khalti escrow payments | Planned |
-| Socket.io chat + translation | Planned |
-| DB-driven itinerary generator | Planned |
-| Hybrid recommendations + cold-start quiz | Planned |
-| Altitude safety advisor + weather | Planned |
-| GPS check-ins + SOS + family share link | Planned |
+## Notes
+- The permit fees and the guide rule come from the Department of National Parks and Wildlife Conservation (DNPWC) and the Nepal Tourism Board (NTB), as of late 2025. They are listed in `docs/PLAN.md`; check them again before a real launch.
+- Weather data comes from [Open-Meteo.com](https://open-meteo.com) (CC BY 4.0).
+- Photos are from Unsplash. The credits are in `client/public/images/CREDITS.txt`.

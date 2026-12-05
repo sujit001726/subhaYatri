@@ -1,0 +1,28 @@
+# SubhaYatri robots rules
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /login
+Disallow: /register
+Disallow: /payment/
+Disallow: /track/
+Disallow: /api/
+
+# AI search and answer engines may read public pages
+User-agent: GPTBot
+Allow: /
+Disallow: /dashboard
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://subhayatri.com/sitemap.xml
