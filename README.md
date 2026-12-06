@@ -98,7 +98,7 @@ npm run reset-db
 |---|---|
 | `docker: command not found` or "cannot connect to the Docker daemon" | Open Docker Desktop and wait until it is running, then run `npm run setup` again. |
 | "port 5434 is already allocated" | Another database uses that port. Stop it, or change `5434` in `docker-compose.yml` and in `DATABASE_URL` in `server/.env`. |
-| "port 5173 / 4000 is already in use" | Close the other terminal running the site, or restart the computer. |
+| "port 5173 / 4000 is already in use" | Close the other program using it. Or run on other ports: `PORT=4100` in `server/.env`, then start the website with `API_PORT=4100 npx vite --port 5175` inside `client/`. |
 | The site opens but shows no treks | Run `npm run reset-db`. |
 | The demo sign-in buttons are missing | Add `DEMO_LOGIN=true` to `server/.env` and restart `npm run dev`. |
 
