@@ -1,20 +1,140 @@
-// Form pieces for the light search and booking bars: a select field and a number stepper,
+// Form pieces for the light search and booking bars: a dropdown field and a number stepper,
 // both styled like the home page search fields, plus the small line icons used in labels.
+// The dropdown is custom (not the browser's own list) so it matches the calendar and search suggestions.
 
-export function SelectField({ label, icon, value, onChange, options, error, id }) {
+import { useEffect, useRef, useState } from 'react'
+
+// "Everest Base Camp · 14 days" shows as a name with a smaller detail on the right
+function splitLabel(label) {
+  const parts = label.split(' · ')
+  return { name: parts[0], detail: parts.slice(1).join(' · ') }
+}
+
+// placeholder (optional) is shown while nothing is chosen, for example "Choose a trek"
+export function SelectField({ label, icon, value, onChange, options, error, id, placeholder }) {
+  const [isOpen, setIsOpen] = useState(false)
+  const [activeIndex, setActiveIndex] = useState(0)
+  const fieldRef = useRef(null)
+  const listId = id + '-list'
+
+  let selectedIndex = options.findIndex((option) => option.value === value)
+  if (selectedIndex === -1 && !placeholder) {
+    selectedIndex = 0
+  }
+  const selected = options[selectedIndex]
+
+  // Close when clicking anywhere outside the field
+  useEffect(() => {
+    if (!isOpen) {
+      return
+    }
+    function closeOnOutsideClick(event) {
+      if (fieldRef.current && !fieldRef.current.contains(event.target)) {
+        setIsOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', closeOnOutsideClick)
+    return () => document.removeEventListener('mousedown', closeOnOutsideClick)
+  }, [isOpen])
+
+  function openList() {
+    setActiveIndex(Math.max(selectedIndex, 0))
+    setIsOpen(true)
+  }
+
+  function choose(option) {
+    onChange(option.value)
+    setIsOpen(false)
+  }
+
+  function handleKeyDown(event) {
+    if (!isOpen) {
+      if (event.key === 'ArrowDown' || event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault()
+        openList()
+      }
+      return
+    }
+
+    if (event.key === 'ArrowDown') {
+      event.preventDefault()
+      setActiveIndex((activeIndex + 1) % options.length)
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault()
+      setActiveIndex(activeIndex <= 0 ? options.length - 1 : activeIndex - 1)
+    } else if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault()
+      choose(options[activeIndex])
+    } else if (event.key === 'Escape' || event.key === 'Tab') {
+      setIsOpen(false)
+    }
+  }
+
   let fieldClass = 'field field--select'
   if (error) {
     fieldClass = fieldClass + ' has-error'
   }
+  if (isOpen) {
+    fieldClass = fieldClass + ' is-open'
+  }
+
+  // Nothing chosen yet: show the placeholder in a lighter colour
+  let valueClass = 'field__value'
+  let valueText = ''
+  if (selected) {
+    valueText = splitLabel(selected.label).name
+  } else {
+    valueClass = 'field__value is-empty'
+    valueText = placeholder
+  }
+
   return (
-    <label className={fieldClass} htmlFor={id}>
-      <span className="field__label">{icon}{label}</span>
-      <select id={id} value={value} onChange={(event) => onChange(event.target.value)}>
-        {options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
-      </select>
+    <div className={fieldClass} ref={fieldRef}>
+      <button
+        type="button"
+        id={id}
+        className="field__trigger"
+        aria-haspopup="listbox"
+        aria-expanded={isOpen}
+        aria-controls={listId}
+        onClick={() => (isOpen ? setIsOpen(false) : openList())}
+        onKeyDown={handleKeyDown}
+      >
+        <span className="field__label">{icon}{label}</span>
+        <span className={valueClass}>{valueText}</span>
+      </button>
       <span className="field__chevron" aria-hidden="true" />
       {error && <span className="field__error">{error}</span>}
-    </label>
+
+      {isOpen && (
+        <ul className="dropdown" id={listId} role="listbox" aria-label={label}>
+          {options.map((option, index) => {
+            const parts = splitLabel(option.label)
+            let itemClass = 'dropdown__item'
+            if (index === activeIndex) {
+              itemClass = itemClass + ' is-active'
+            }
+            if (option.value === value) {
+              itemClass = itemClass + ' is-selected'
+            }
+            return (
+              <li
+                key={option.value}
+                role="option"
+                aria-selected={option.value === value}
+                className={itemClass}
+                onMouseEnter={() => setActiveIndex(index)}
+                onClick={() => choose(option)}
+              >
+                <span className="dropdown__name">{parts.name}</span>
+                {parts.detail && <span className="dropdown__detail">{parts.detail}</span>}
+                <span className="dropdown__check" aria-hidden="true" />
+              </li>
+            )
+          })}
+        </ul>
+      )}
+    </div>
   )
 }
 

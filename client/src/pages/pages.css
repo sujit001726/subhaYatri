@@ -62,15 +62,36 @@
 }
 .searchbar--3 { grid-template-columns: 1.6fr 1fr 1fr; }
 .field--select, .field--stepper { cursor: pointer; }
-.field select {
-  width: 100%; padding: 0 22px 0 0; border: 0; background: transparent; outline: none; cursor: pointer;
-  appearance: none; -webkit-appearance: none;
-  font: inherit; font-size: 16px; font-weight: 500; color: var(--ink);
-}
+.field--select .field__value { display: block; padding-right: 22px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.field--select .field__trigger:focus-visible { outline: none; }
+.field--select:focus-within { background: var(--snow); }
 .field__chevron {
-  position: absolute; right: 20px; bottom: 20px; width: 8px; height: 8px; pointer-events: none;
-  border-right: 1.6px solid var(--mist-dark); border-bottom: 1.6px solid var(--mist-dark); transform: rotate(45deg);
+  position: absolute; right: 20px; top: 50%; width: 8px; height: 8px; margin-top: 2px; pointer-events: none;
+  border-right: 1.6px solid var(--mist-dark); border-bottom: 1.6px solid var(--mist-dark);
+  transform: rotate(45deg); transition: transform 250ms var(--ease-out);
 }
+.field--select.is-open .field__chevron { transform: translateY(3px) rotate(-135deg); }
+
+/* Custom dropdown list, same card as the search suggestions and calendar */
+.dropdown {
+  position: absolute; left: 0; top: calc(100% + 12px); z-index: 20; min-width: 100%; width: max-content; max-width: min(360px, 90vw);
+  max-height: 340px; overflow-y: auto; margin: 0; padding: 8px; list-style: none;
+  border-radius: 20px; background: var(--white); border: 1px solid var(--line-dark); cursor: default;
+  box-shadow: 0 30px 60px -24px rgba(16, 24, 22, 0.28); animation: suggestIn 250ms var(--ease-out);
+}
+.dropdown__item {
+  display: flex; align-items: center; gap: 16px; padding: 11px 14px; border-radius: 12px; cursor: pointer;
+  font-size: 15px; color: var(--ink); transition: background-color 150ms ease;
+}
+.dropdown__item.is-active { background: var(--snow); }
+.dropdown__name { flex: 1; white-space: nowrap; }
+.dropdown__item.is-selected .dropdown__name { font-weight: 500; color: var(--accent); }
+.dropdown__detail { font-size: 13px; color: var(--mist-dark); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dropdown__check {
+  width: 6px; height: 11px; margin: -3px 3px 0 0; flex-shrink: 0; opacity: 0;
+  border-right: 1.8px solid var(--accent); border-bottom: 1.8px solid var(--accent); transform: rotate(45deg);
+}
+.dropdown__item.is-selected .dropdown__check { opacity: 1; }
 .field__error { font-size: 12px; color: var(--accent); }
 .field.has-error { background: rgba(200, 54, 43, 0.05); }
 .stepper { display: flex; align-items: center; gap: 14px; }

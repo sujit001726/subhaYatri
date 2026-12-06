@@ -52,7 +52,7 @@ export default function PlanPage() {
   if (treksRequest.data && treksRequest.data.treks) {
     treks = treksRequest.data.treks
   }
-  const trekOptions = [{ value: '', label: 'Choose a trek' }]
+  const trekOptions = []
   for (const trek of treks) {
     trekOptions.push({ value: trek.slug, label: trek.name + ' · ' + trek.days + ' days' })
   }
@@ -136,7 +136,7 @@ export default function PlanPage() {
             <ErrorBlock message={treksRequest.error} onRetry={treksRequest.reload} />
           ) : (
             <form className="planner reveal" onSubmit={generatePlan} noValidate>
-              <SelectField id="plan-trek" label="Trek" icon={ICONS.mountain} value={trekSlug} onChange={setTrekSlug} options={trekOptions} error={fieldErrors.trekSlug} />
+              <SelectField id="plan-trek" label="Trek" icon={ICONS.mountain} value={trekSlug} onChange={setTrekSlug} options={trekOptions} placeholder="Choose a trek" error={fieldErrors.trekSlug} />
               <DateInput label="Start date" icon={ICONS.calendar} value={startDate} onChange={setStartDate} error={fieldErrors.startDate} />
               <SelectField id="plan-nationality" label="Nationality" icon={ICONS.flag} value={nationality} onChange={setNationality} options={NATIONALITY_OPTIONS} error={fieldErrors.nationality} />
               <Stepper label="Travellers" icon={ICONS.people} value={travellers} onChange={setTravellers} min={1} max={20} />
