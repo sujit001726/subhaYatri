@@ -143,6 +143,64 @@ router.post('/login', async (request, response) => {
   response.json({ user: publicUser(user) })
 })
 
+// One-click demo sign-in for local testing. Signs in a seeded demo account without a password.
+// Only works when DEMO_LOGIN=true in server/.env and never when NODE_ENV is production.
+const DEMO_ACCOUNTS = [
+  { key: 'admin', label: 'Admin', text: 'Approvals, payments and SOS alerts' },
+  { key: 'traveller', label: 'Trekker', text: 'Trips, payments and live trek' },
+  { key: 'business', label: 'Agency', text: 'Treks, packages, hotels and payouts' },
+  { key: 'guide', label: 'Guide', text: 'Licence check and assigned treks' },
+]
+
+function demoEmail(key) {
+  if (key === 'admin') {
+    return process.env.ADMIN_EMAIL
+  }
+  if (key === 'business') {
+    return 'company@subhayatri.test'
+  }
+  return key + '@subhayatri.test'
+}
+
+function isDemoLoginOn() {
+  return process.env.DEMO_LOGIN === 'true' && process.env.NODE_ENV !== 'production'
+}
+
+router.get('/demo-accounts', (request, response) => {
+  if (!isDemoLoginOn()) {
+    return response.json({ accounts: [] })
+  }
+  response.json({ accounts: DEMO_ACCOUNTS })
+})
+
+router.post('/demo-login', async (request, response) => {
+  if (!isDemoLoginOn()) {
+    return response.status(404).json({ error: 'Demo sign-in is turned off.' })
+  }
+
+  let account = null
+  for (const item of DEMO_ACCOUNTS) {
+    if (item.key === request.body.account) {
+      account = item
+    }
+  }
+  if (!account) {
+    return response.status(400).json({ error: 'Unknown demo account.' })
+  }
+
+  const result = await query('SELECT * FROM users WHERE email = $1', [demoEmail(account.key)])
+  const user = result.rows[0]
+  if (!user) {
+    return response.status(404).json({ error: 'Demo account not found. Run npm run reset-db to load the demo data.' })
+  }
+  if (user.status === 'suspended') {
+    return response.status(403).json({ error: 'This demo account is suspended.' })
+  }
+
+  startSession(response, user)
+  response.json({ user: publicUser(user) })
+})
+
 router.post('/logout', (request, response) => {
   endSession(response)
   response.json({ ok: true })

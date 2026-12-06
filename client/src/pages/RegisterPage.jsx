@@ -151,7 +151,8 @@ export default function RegisterPage() {
       image="/images/annapurna.jpg"
       imageAlt="Annapurna peaks above the trail"
       captionTitle="Verified People on Every Trail"
-      captionText="Guide licences and business registrations are checked by an administrator."
+      captionText="Travellers can book straight away. Guides and businesses start after a quick review."
+      headerLink={<Link to="/login" className="auth__switch">Sign In</Link>}
     >
       <p className="eyebrow eyebrow--dark reveal">Create an Account</p>
       <h1 className="auth__title reveal">Join SubhaYatri</h1>

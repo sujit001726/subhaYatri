@@ -454,20 +454,61 @@
 .plan-intro span { font-size: 15px; color: var(--mist-dark); }
 
 /* ---------- Sign in / register ---------- */
-.auth { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 100vh; min-height: 100svh; background: var(--paper); color: var(--ink); }
-.auth__panel { display: flex; flex-direction: column; justify-content: center; padding: 120px clamp(24px, 6vw, 96px) 64px; }
-.auth__inner { width: 100%; max-width: 480px; }
-.auth__title { margin: 16px 0 12px; font-family: var(--display); font-weight: 500; font-size: clamp(40px, 4.4vw, 64px); line-height: 0.98; letter-spacing: -0.04em; }
+.auth { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); min-height: 100vh; min-height: 100svh; background: var(--paper); color: var(--ink); }
+.auth__panel { display: flex; flex-direction: column; min-height: 100svh; padding: 28px clamp(24px, 6vw, 96px) 28px; }
+.auth__top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.auth__switch {
+  display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line-dark);
+  font-size: 14px; font-weight: 500; transition: background-color 250ms ease, color 250ms ease, border-color 250ms ease;
+}
+.auth__switch:hover { background: var(--ink); color: var(--snow); border-color: var(--ink); }
+.auth__inner { width: 100%; max-width: 440px; margin: auto; padding: 56px 0; }
+.auth__title { margin: 14px 0 10px; font-family: var(--display); font-weight: 500; font-size: clamp(40px, 4vw, 56px); line-height: 1; letter-spacing: -0.04em; }
 .auth__lead { margin-bottom: 32px; color: var(--mist-dark); }
-.auth__visual { position: relative; margin: 12px 12px 12px 0; border-radius: 28px; overflow: hidden; background: var(--sage); }
-.auth__visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.auth__visual::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(13,20,18,0.7), rgba(13,20,18,0) 50%); }
-.auth__caption { position: absolute; left: 20px; right: 20px; bottom: 20px; z-index: 1; padding: 22px 24px; border-radius: 20px; color: var(--snow); }
-.auth__caption strong { display: block; font-family: var(--display); font-weight: 500; font-size: 24px; letter-spacing: -0.02em; }
-.auth__caption span { font-size: 14px; color: rgba(238, 241, 238, 0.75); }
-.auth__alt { margin-top: 28px; font-size: 15px; color: var(--mist-dark); }
+.auth__foot { display: flex; gap: 10px; justify-content: center; font-size: 13px; color: var(--mist-dark); }
+.auth__foot a:hover { color: var(--ink); }
+
+/* Photo panel: stays in view while a long registration form scrolls */
+.auth__visual { position: sticky; top: 0; height: 100svh; margin: 0; padding: 14px 14px 14px 0; }
+.auth__visual img {
+  width: 100%; height: 100%; object-fit: cover; border-radius: 28px; background: var(--sage);
+  animation: authImageIn 1200ms var(--ease-out) both;
+}
+.auth__visual::after { content: ''; position: absolute; inset: 14px 14px 14px 0; border-radius: 28px; background: linear-gradient(0deg, rgba(13, 20, 18, 0.78), rgba(13, 20, 18, 0) 55%); pointer-events: none; }
+.auth__caption { position: absolute; left: 44px; right: 58px; bottom: 44px; z-index: 1; color: var(--snow); }
+.auth__caption strong { display: block; max-width: 460px; margin-bottom: 10px; font-family: var(--display); font-weight: 500; font-size: clamp(26px, 2.4vw, 36px); line-height: 1.05; letter-spacing: -0.03em; }
+.auth__caption > span { display: block; max-width: 420px; font-size: 15px; color: rgba(238, 241, 238, 0.78); }
+.auth__points { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
+.auth__points li { padding: 8px 14px; border-radius: 999px; font-size: 13px; background: rgba(238, 241, 238, 0.14); border: 1px solid rgba(238, 241, 238, 0.2); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+@keyframes authImageIn { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .auth__visual img { animation: none; } }
+
+.auth__alt { margin-top: 28px; font-size: 15px; color: var(--mist-dark); text-align: center; }
 .auth__alt a { color: var(--ink); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-dark); }
 .auth__alt a:hover { text-decoration-color: var(--accent); }
+
+/* One-click demo accounts on the sign-in page */
+.demo { margin-top: 32px; }
+.demo__divider { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mist-dark); }
+.demo__divider::before, .demo__divider::after { content: ''; flex: 1; height: 1px; background: var(--line-dark); }
+.demo__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.demo__card {
+  display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; border: 1px solid var(--line-dark);
+  background: var(--white); text-align: left; cursor: pointer; font: inherit; color: var(--ink);
+  transition: border-color 200ms ease, transform 250ms var(--ease-out);
+}
+.demo__card:hover:not(:disabled) { border-color: var(--ink); transform: translateY(-2px); }
+.demo__card:disabled { cursor: wait; opacity: 0.7; }
+.demo__badge {
+  display: grid; place-items: center; width: 38px; height: 38px; flex-shrink: 0; border-radius: 12px;
+  font-family: var(--display); font-weight: 600; font-size: 16px; background: var(--snow); color: var(--ink);
+}
+.demo__badge--admin { background: var(--ink); color: var(--snow); }
+.demo__badge--traveller { background: var(--accent); color: var(--white); }
+.demo__text { display: flex; flex-direction: column; min-width: 0; }
+.demo__text strong { font-size: 15px; font-weight: 500; }
+.demo__text small { font-size: 12px; line-height: 1.35; color: var(--mist-dark); }
+.demo__note { margin-top: 10px; font-size: 12px; color: var(--mist-dark); text-align: center; }
 .auth .finder__tabs { margin: 0 0 28px; width: 100%; }
 
 .form { display: grid; gap: 16px; }
@@ -475,11 +516,19 @@
 .input { display: flex; flex-direction: column; gap: 8px; }
 .input__label { font-size: 13px; font-weight: 500; color: var(--mist-dark); }
 .input__label small { font-weight: 400; color: var(--mist); }
+.input__box { position: relative; }
 .input input {
-  width: 100%; height: 52px; padding: 0 16px; border-radius: 14px; border: 1px solid var(--line-dark); background: var(--white);
-  font-size: 16px; color: var(--ink); outline: none; transition: border-color 200ms ease;
+  width: 100%; height: 54px; padding: 0 16px; border-radius: 14px; border: 1px solid var(--line-dark); background: var(--white);
+  font-size: 16px; color: var(--ink); outline: none; transition: border-color 200ms ease, box-shadow 200ms ease;
 }
-.input input:focus { border-color: var(--ink); }
+.input input:focus { border-color: var(--ink); box-shadow: 0 0 0 4px rgba(16, 24, 22, 0.06); }
+.input input[type="password"], .input__box:has(.input__toggle) input { padding-right: 72px; }
+.input__toggle {
+  position: absolute; right: 8px; top: 50%; height: 36px; padding: 0 12px; border: 0; border-radius: 10px; transform: translateY(-50%);
+  background: transparent; font: inherit; font-size: 13px; font-weight: 500; color: var(--mist-dark); cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+.input__toggle:hover { background: var(--snow); color: var(--ink); }
 .input input::placeholder { color: #8D9993; }
 .input.has-error input { border-color: var(--accent); }
 .input__error { font-size: 13px; color: var(--accent); }
@@ -616,7 +665,9 @@
   .tk-strip > li { flex: 0 0 82%; scroll-snap-align: start; }
   .auth { grid-template-columns: 1fr; }
   .auth__visual { display: none; }
-  .auth__panel { justify-content: flex-start; padding: 104px var(--gutter) 56px; }
+  .auth__panel { padding: 20px var(--gutter) 24px; }
+  .auth__inner { padding: 40px 0; }
+  .demo__grid { grid-template-columns: 1fr; }
   .plan-intro { grid-template-columns: 1fr; }
   .plan-intro li, .plan-intro li + li { padding: 20px 0; border-left: 0; }
   .plan-intro li + li { border-top: 1px solid var(--line-dark); }

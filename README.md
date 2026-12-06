@@ -42,33 +42,65 @@ All prices are in Nepali rupees (NPR).
 
 ## Run it on your computer
 
-You need **Node.js 20 or newer** and **Docker Desktop** (running).
+### 1. Install these once
+- **Node.js 20 or newer** from https://nodejs.org (the LTS version). Check with `node -v`.
+- **Docker Desktop** from https://www.docker.com/products/docker-desktop. Open it and wait until it says "Engine running".
+- **Git** from https://git-scm.com.
+
+### 2. Get the project and set it up
+Open a terminal (on Windows: PowerShell or Git Bash) and run:
 
 ```bash
 git clone https://github.com/sujit001726/subhaYatri.git
 cd subhaYatri
-npm run setup   # installs packages, starts PostgreSQL, creates tables, loads demo data
-npm run dev     # starts the API (port 4000) and the website (port 5173)
+npm run setup
 ```
 
-Open **http://localhost:5173**.
+`npm run setup` does everything in one go:
+- installs the packages for the website and the API
+- creates `server/.env` with a random secret
+- starts PostgreSQL in Docker on port 5434
+- creates the tables and loads the demo data
 
-`npm run setup` loads the demo data, so the site is never empty: treks with day-by-day plans, packages, hotels with rooms, bookings, payments and reviews.
+The first run takes a few minutes. It is finished when it prints "Setup complete".
 
+### 3. Start the site
+```bash
+npm run dev
+```
+
+Open **http://localhost:5173**. Keep the terminal open while you use the site; press `Ctrl + C` to stop it.
+
+Next time, only two things are needed: open Docker Desktop, then run `npm run dev` inside the project folder.
+
+### 4. Sign in without typing a password
+The sign-in page (http://localhost:5173/login) has a **Quick Demo Sign-In** section. One click signs you in as:
+
+| Button | Account | What you can see |
+|---|---|---|
+| Admin | admin@subhayatri.test | approvals, users, payment release, SOS alerts |
+| Trekker | traveller@subhayatri.test | trips, payments, itineraries, chat, live trek |
+| Agency | company@subhayatri.test | treks, packages, hotels, bookings, payouts |
+| Guide | guide@subhayatri.test | licence check, assigned treks, check-ins |
+
+The buttons only appear when `DEMO_LOGIN=true` in `server/.env` (the default for local setup). They never work when `NODE_ENV=production`.
+To sign in by email instead, the passwords are `ADMIN_PASSWORD` and `DEMO_PASSWORD` in `server/.env`.
+
+### Reset the demo data
 To wipe the database and load the demo data again:
 
 ```bash
 npm run reset-db
 ```
 
-### Demo accounts (local use only)
-
-| Role | Email | Password |
-|---|---|---|
-| Admin | admin@subhayatri.test | Admin@12345 |
-| Company (all three services) | company@subhayatri.test | Demo@12345 |
-| Guide | guide@subhayatri.test | Demo@12345 |
-| Traveller | traveller@subhayatri.test | Demo@12345 |
+### If something goes wrong
+| Problem | Fix |
+|---|---|
+| `docker: command not found` or "cannot connect to the Docker daemon" | Open Docker Desktop and wait until it is running, then run `npm run setup` again. |
+| "port 5434 is already allocated" | Another database uses that port. Stop it, or change `5434` in `docker-compose.yml` and in `DATABASE_URL` in `server/.env`. |
+| "port 5173 / 4000 is already in use" | Close the other terminal running the site, or restart the computer. |
+| The site opens but shows no treks | Run `npm run reset-db`. |
+| The demo sign-in buttons are missing | Add `DEMO_LOGIN=true` to `server/.env` and restart `npm run dev`. |
 
 ### Test payments
 With no Khalti key in `server/.env`, payments run in **test mode** with a built-in test screen.

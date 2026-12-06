@@ -66,9 +66,12 @@ function SmoothScroll() {
   return null
 }
 
+// Dashboards and the sign-in / registration pages have their own header
+const PAGES_WITHOUT_NAV = ['/login', '/register']
+
 function PublicNav() {
   const location = useLocation()
-  if (location.pathname.startsWith('/dashboard')) {
+  if (location.pathname.startsWith('/dashboard') || PAGES_WITHOUT_NAV.includes(location.pathname)) {
     return null
   }
   return <Nav />

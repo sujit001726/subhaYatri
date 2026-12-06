@@ -31,6 +31,13 @@ export function AuthProvider({ children }) {
     return data.user
   }
 
+  // Local testing only: signs in a seeded demo account ('admin', 'traveller', 'business' or 'guide')
+  async function demoLogin(account) {
+    const data = await api('/auth/demo-login', { method: 'POST', body: { account } })
+    await refresh()
+    return data.user
+  }
+
   async function register(form) {
     const data = await api('/auth/register', { method: 'POST', body: form })
     await refresh()
@@ -42,7 +49,7 @@ export function AuthProvider({ children }) {
     setUser(null)
   }
 
-  const value = { user, isLoading, login, register, logout, refresh }
+  const value = { user, isLoading, login, demoLogin, register, logout, refresh }
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }
 
