@@ -9,3 +9,6 @@ dist/
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Local tool caches
+.impeccable/
